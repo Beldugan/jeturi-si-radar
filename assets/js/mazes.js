@@ -62,56 +62,75 @@
     return out;
   }
 
+  /* ob: obstacole pe verticală — low = zid jos (treci pe deasupra), beam = grindă (treci pe dedesubt), win = fereastră (treci prin mijloc) */
   JR.LEVELS = [
-    { w: 4, h: 4, seed: 7, loops: 0, drag: 1.3, name: { ro: 'Primul zbor', en: 'First flight' },
-      tip: { ro: 'Folosește săgețile (sau W A S D). Jetul se înclină și mingea pornește în direcția aleasă. Atenție: mingea nu are frână! Ca să oprești, împinge în sens opus.', en: 'Use the arrow keys (or W A S D). The jet tilts and the ball sets off in that direction. Careful: the ball has no brakes! To stop, push the opposite way.' } },
-    { w: 5, h: 5, seed: 1, loops: 1, drag: 1.2, name: { ro: 'Coridoare', en: 'Corridors' },
-      tip: { ro: 'Labirint mai mare. Ia curbele încet: cu cât mergi mai repede, cu atât îți trebuie mai multă forță ca să virezi.', en: 'A bigger maze. Take the corners slowly: the faster you go, the more force you need to turn.' } },
-    { w: 6, h: 6, seed: 3, loops: 1, drag: 0.75, name: { ro: 'Aer subțire', en: 'Thin air' },
-      tip: { ro: 'Aici aerul frânează mai puțin, așa că mingea alunecă mai mult (inerție!). Frânează din timp, înainte de curbe.', en: 'Here the air slows you down less, so the ball slides further (inertia!). Brake early, before the corners.' } },
-    { w: 6, h: 6, seed: 16, loops: 1, drag: 1.0, wind: 3, name: { ro: 'Vântul', en: 'The wind' },
-      tip: { ro: 'Pe zonele albastre cu săgeți bate vântul și te împinge. Înclină jetul împotriva vântului ca să-l învingi.', en: 'On the blue arrow tiles the wind blows and pushes you. Tilt the jet against the wind to beat it.' } },
-    { w: 7, h: 7, seed: 2, loops: 2, drag: 0.85, wind: 6, name: { ro: 'Furtuna', en: 'The storm' },
-      tip: { ro: 'Mai mult vânt, din mai multe direcții, și aer mai alunecos. Mergi încet și corectează mereu.', en: 'More wind from more directions, and slippier air. Go slowly and keep correcting.' } },
-    { w: 7, h: 7, seed: 5, loops: 2, drag: 1.0, wind: 2, fuel: true, name: { ro: 'Rezervorul', en: 'The fuel tank' },
-      tip: { ro: 'Jetul consumă combustibil chiar și când doar plutești. Cu cât îl înclini mai tare, cu atât consumă mai mult. Adună canistrele portocalii!', en: 'The jet burns fuel even when you only hover. The more you tilt it, the more it burns. Collect the orange cans!' } },
-    { w: 8, h: 8, seed: 2, loops: 3, drag: 0.95, wind: 3, lasers: 4, name: { ro: 'Laserele', en: 'The lasers' },
-      tip: { ro: 'Barierele roșii clipesc. Așteaptă să se stingă și treci repede! Dacă te atinge una, ești trimis puțin înapoi.', en: 'The red barriers blink. Wait until they switch off, then go through quickly! If one touches you, you are sent back a little.' } },
-    { w: 9, h: 9, seed: 5, loops: 3, drag: 0.8, wind: 5, lasers: 5, fuel: true, name: { ro: 'Marele test', en: 'The grand test' },
-      tip: { ro: 'Totul deodată: vânt, lasere, combustibil și aer alunecos. Arată tot ce ai învățat!', en: 'Everything at once: wind, lasers, fuel and slippery air. Show everything you have learned!' } }
+    { w: 4, h: 4, seed: 7, loops: 0, drag: 1.3, ob: ['low'], name: { ro: 'Primul zbor', en: 'First flight' },
+      tip: { ro: 'Acum vezi totul din mingiuță! ↑ ↓ o duc înainte și înapoi, ← → o rotesc. Pe drum e un zid jos portocaliu: ține apăsat W (sau Spațiu) ca să urci peste el, apoi S ca să cobori. Mingea nu are frână – ca să oprești, împinge în sens opus.', en: 'Now you see everything from inside the ball! ↑ ↓ move it forward and back, ← → turn it. There is a low orange wall on the way: hold W (or Space) to climb over it, then S to come down. The ball has no brakes – to stop, push the opposite way.' } },
+    { w: 5, h: 5, seed: 1, loops: 1, drag: 1.2, ob: ['beam', 'low', 'beam'], name: { ro: 'Sus și jos', en: 'Up and down' },
+      tip: { ro: 'Apar grinzile albastre agățate de tavan: ca să treci pe sub ele, coboară cu S. Peste zidurile portocalii urci cu W. Urmărește înălțimea pe bara din stânga jos.', en: 'Blue beams hang from the ceiling: go down with S to pass under them. Climb over the orange walls with W. Watch your height on the bar at the bottom left.' } },
+    { w: 6, h: 6, seed: 3, loops: 1, drag: 0.75, ob: ['low', 'beam', 'win', 'low'], name: { ro: 'Aer subțire', en: 'Thin air' },
+      tip: { ro: 'Aerul frânează mai puțin, deci mingea alunecă mai mult (inerție!). Nou: fereastra mov – treci exact prin mijloc, nici prea sus, nici prea jos.', en: 'The air slows you less, so the ball slides further (inertia!). New: the purple window – go right through the middle, not too high and not too low.' } },
+    { w: 6, h: 6, seed: 16, loops: 1, drag: 1.0, wind: 3, ob: ['beam', 'low', 'win'], name: { ro: 'Vântul', en: 'The wind' },
+      tip: { ro: 'Pe pătratele albastre cu săgeți bate vântul și te împinge. Înclină jetul împotriva vântului. Obstacolele sus-jos rămân!', en: 'On the blue arrow tiles the wind pushes you. Tilt the jet against the wind. The up-and-down obstacles are still there!' } },
+    { w: 7, h: 7, seed: 2, loops: 2, drag: 0.85, wind: 5, ob: ['low', 'win', 'beam', 'low', 'win'], name: { ro: 'Furtuna', en: 'The storm' },
+      tip: { ro: 'Vânt din mai multe direcții, aer alunecos și multe obstacole. Mergi încet și corectează mereu înălțimea.', en: 'Wind from several directions, slippery air and lots of obstacles. Go slowly and keep correcting your height.' } },
+    { w: 7, h: 7, seed: 5, loops: 2, drag: 1.0, wind: 2, fuel: true, ob: ['low', 'beam', 'low', 'win'], name: { ro: 'Rezervorul', en: 'The fuel tank' },
+      tip: { ro: 'Jetul consumă combustibil tot timpul; când urci sau înclini jetul, consumă mai mult. Unele canistre portocalii plutesc sus – urcă după ele!', en: 'The jet burns fuel all the time; climbing or tilting burns more. Some orange cans float up high – climb to get them!' } },
+    { w: 8, h: 8, seed: 2, loops: 3, drag: 0.95, wind: 3, lasers: 3, ob: ['win', 'low', 'beam', 'win', 'low'], name: { ro: 'Laserele', en: 'The lasers' },
+      tip: { ro: 'Barierele roșii clipesc și acoperă tot coridorul, de jos până sus. Așteaptă să se stingă și treci repede! Dacă te ating, ești trimis puțin înapoi.', en: 'The red barriers blink and fill the whole corridor, bottom to top. Wait until they switch off and go through quickly! If they touch you, you are sent back a little.' } },
+    { w: 9, h: 9, seed: 5, loops: 3, drag: 0.8, wind: 4, lasers: 4, fuel: true, ob: ['low', 'win', 'beam', 'low', 'win', 'beam', 'win'], name: { ro: 'Marele test', en: 'The grand test' },
+      tip: { ro: 'Totul deodată: ziduri, grinzi, ferestre, vânt, lasere și combustibil. Arată tot ce ai învățat!', en: 'Everything at once: walls, beams, windows, wind, lasers and fuel. Show everything you have learned!' } }
   ];
 
   /* construiește un nivel complet: labirint + drum + obstacole */
   JR.buildLevel = function (i) {
     var L = JR.LEVELS[i], m = generate(L.w, L.h, L.seed, L.loops), R = m.rand;
     var path = solve(m);
-    var lv = { def: L, maze: m, path: path, wind: [], lasers: [], cans: [] };
-    var n = path.length;
-    // vânt pe celule de pe drum (nu chiar la start sau la final)
+    var lv = { def: L, maze: m, path: path, wind: [], lasers: [], cans: [], obst: [] };
+    var n = path.length, usedPass = {}, k, j;
+    function freePass(j0) { // caută o trecere liberă pornind de la j0
+      for (var d = 0; d < n; d++) {
+        var c1 = j0 + d, c2 = j0 - d;
+        if (c1 >= 1 && c1 <= n - 3 && !usedPass[c1] && !usedPass[c1 - 1] && !usedPass[c1 + 1]) return c1;
+        if (c2 >= 1 && c2 <= n - 3 && !usedPass[c2] && !usedPass[c2 - 1] && !usedPass[c2 + 1]) return c2;
+      }
+      return -1;
+    }
+    // obstacole sus-jos pe trecerile dintre celulele drumului
+    var ob = L.ob || [];
+    for (k = 0; k < ob.length; k++) {
+      j = freePass(1 + Math.floor((k + 0.5) / ob.length * (n - 3)));
+      if (j < 0) break;
+      usedPass[j] = 1;
+      lv.obst.push({ a: path[j], b: path[j + 1], type: ob[k] });
+    }
+    // lasere pe trecerile rămase libere
+    if (L.lasers) {
+      for (k = 0; k < L.lasers; k++) {
+        j = freePass(2 + Math.floor((k + 0.3) / L.lasers * (n - 4)));
+        if (j < 0) break;
+        usedPass[j] = 1;
+        lv.lasers.push({ a: path[j], b: path[j + 1], back: path[Math.max(0, j - 1)], phase: R() * 3 });
+      }
+    }
+    // vânt pe celule de pe drum, departe de lasere și obstacole (nu chiar la start sau la final)
     if (L.wind) {
       var used = {};
-      for (var k = 0; k < L.wind; k++) {
-        var idx = 2 + Math.floor((k + 0.5) / L.wind * (n - 4));
-        if (used[idx]) continue; used[idx] = 1;
+      var nearPass = function (idx) { for (var q = idx - 2; q <= idx + 1; q++) if (usedPass[q]) return true; return false; };
+      for (k = 0; k < L.wind; k++) {
+        var idx = 2 + Math.floor((k + 0.5) / L.wind * (n - 4)), tries = 0;
+        while ((used[idx] || nearPass(idx)) && tries < n) { idx = 2 + ((idx - 2 + 1) % (n - 4)); tries++; }
+        if (tries >= n) continue;
+        used[idx] = 1;
         var c = path[idx], d = DIRS[Math.floor(R() * 4)];
         lv.wind.push({ x: c[0], z: c[1], dx: d.dx, dz: d.dz });
       }
     }
-    // lasere pe trecerile dintre două celule ale drumului
-    if (L.lasers) {
-      for (k = 0; k < L.lasers; k++) {
-        var j = 2 + Math.floor((k + 0.6) / L.lasers * (n - 4));
-        var a = path[j], b = path[j + 1];
-        if (!b) continue;
-        if (lv.wind.some(function (w) { return (w.x === a[0] && w.z === a[1]) || (w.x === b[0] && w.z === b[1]); })) j++;
-        a = path[j]; b = path[j + 1]; if (!b) continue;
-        lv.lasers.push({ a: a, b: b, back: path[Math.max(0, j - 1)], phase: R() * 3 });
-      }
-    }
-    // canistre de combustibil: din 5 în 5 celule pe drum + câteva în fundături
+    // canistre de combustibil: din 5 în 5 celule pe drum (una jos, una sus) + câteva în fundături
     if (L.fuel) {
-      for (k = 4; k < n - 1; k += 5) lv.cans.push({ x: path[k][0], z: path[k][1] });
-      deadEnds(m).slice(0, 3).forEach(function (c) { lv.cans.push({ x: c[0], z: c[1] }); });
+      var hi = false;
+      for (k = 4; k < n - 1; k += 5) { lv.cans.push({ x: path[k][0], z: path[k][1], high: hi }); hi = !hi; }
+      deadEnds(m).slice(0, 3).forEach(function (c) { lv.cans.push({ x: c[0], z: c[1], high: false }); });
     }
     return lv;
   };
