@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeturi și radar · Jets and Radar</title>
+<meta name="description" content="Aplicație 3D pentru copii: cum plutește și virează un obiect împins de jeturi (thrust vectoring), cum vede radarul și un joc cu o mingiuță cu jeturi prin 8 labirinturi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body data-mode="hover">
+<header class="top">
+  <div class="title">
+    <h1 data-i18n="appTitle"></h1>
+    <p data-i18n="appSub"></p>
+  </div>
+  <div class="tools">
+    <button class="pill" data-lang="ro">RO</button>
+    <button class="pill" data-lang="en">EN</button>
+    <button class="pill" id="muteBtn" title="sunet / sound">🔊</button>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="hover" data-i18n="tabHover"></button>
+  <button role="tab" data-tab="vector" data-i18n="tabVector"></button>
+  <button role="tab" data-tab="radar" data-i18n="tabRadar"></button>
+  <button role="tab" data-tab="hist" data-i18n="tabHist"></button>
+  <button role="tab" data-tab="play" data-i18n="tabPlay"></button>
+</nav>
+<div class="subnav" id="subnav"></div>
+<main class="stage-wrap">
+  <div id="stage">
+    <canvas id="c"></canvas>
+    <div id="hud"></div>
+  </div>
+</main>
+<section id="panel" class="panel"></section>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/OrbitControls.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/hover.js"></script>
+<script src="assets/js/vector.js"></script>
+<script src="assets/js/radar.js"></script>
+<script src="assets/js/history.js"></script>
+<script src="assets/js/mazes.js"></script>
+<script src="assets/js/game.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

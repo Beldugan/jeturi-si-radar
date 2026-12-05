@@ -1,0 +1,9 @@
+Repository: https://github.com/Beldugan/jeturi-si-radar
+
+Pagina live (Settings -> Pages -> Source: GitHub Actions):
+https://beldugan.github.io/jeturi-si-radar/
+
+Link direct spre joc: https://beldugan.github.io/jeturi-si-radar/?tab=play
+Varianta în engleză: adaugă ?lang=en la adresă.
+
+Aplicația merge și local: dublu-click pe index.html.
